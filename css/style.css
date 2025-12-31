@@ -1,0 +1,553 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+.wrapper{
+  
+    height: auto;
+    width: 99.8%;
+    margin:0 auto;
+}
+
+.hinhanh_sanpham{
+  
+    float: left;
+    width: 60%;
+}
+.chitiet_sanpham{
+    float : left;
+
+    margin: 10px;
+ 
+}
+ /* Định dạng wrapper chứa thông tin sản phẩm */
+ .wrapper_chitiet {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    border: 1px solid #ddd; /* Khung viền cho wrapper */
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* Hiệu ứng bóng đổ */
+    height: auto;
+    width: 90%;
+    margin:0 auto;
+}
+
+    /* Định dạng nút "Thêm giỏ hàng" */
+ input.themgiohang {
+        padding: 10px 20px;
+        background-color: #ffa14e;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease, transform 0.3s ease; /* Hiệu ứng hover */
+}
+
+
+    /* Hiệu ứng hover cho nút "Thêm giỏ hàng" */
+ input.themgiohang:hover {
+        background-color:#ffd91a;
+        transform: scale(1.05); /* Phóng to nút khi di chuột vào */
+ }
+/* Định dạng phần header */
+.header {
+    position: relative;
+    overflow: hidden;
+    border-top-left-radius: 150px;
+    border-bottom-right-radius: 150px;
+   
+    width: 100%;
+    height: 600px; /* Điều chỉnh chiều cao theo nhu cầu */
+}
+
+
+/* Định dạng cho hình ảnh */
+.header-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    animation: fade 12s linear infinite, borderFade 12s linear infinite;
+    border: 5px solid black; /* Đường viền màu đen */
+    box-sizing: border-box; /* Đảm bảo rằng đường viền không tăng kích thước của hình ảnh */
+}
+
+@keyframes fade {
+    0%, 100% {
+        opacity: 0;
+    }
+    20%, 80% {
+        opacity: 1;
+    }
+}
+
+@keyframes borderFade {
+    0%, 100% {
+        border-color: black;
+    }
+    20%, 80% {
+        border-color: transparent;
+    }
+}
+/* CSS cho menu */
+.menu {
+    background-color: #fff;
+    border: 1px solid #000;
+    padding: 5px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    z-index: 100;
+}
+
+.list_menu {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list_menu li {
+    /* border: 1px solid #f2f2f2; */
+     /* margin-right: 20px;  */
+    padding: 12px 5px;
+
+    border-radius: 10px;
+    transition: background-color 0.3s; /* Thêm transition cho hiệu ứng màu nền khi hover */
+}
+
+.list_menu li:last-child {
+    margin-right: 0;
+}
+
+.list_menu li a {
+    text-decoration: none;
+      color: #333;  
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.list_menu li:hover {
+    transform: scale(1.1);
+    color: #fff; /* Thay đổi màu chữ khi hover */
+    background-color: #000; /* Thay đổi màu nền khi hover */
+  
+}
+.list_menu li a:hover {
+    transform: scale(1.1);
+    color: #fff; 
+   
+}
+
+/* CSS cho hộp tìm kiếm */
+.search-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.search-container input[type="text"] {
+    padding: 5px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    margin-right: 10px;
+}
+
+.search-container input[type="submit"] {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s; /* Thêm transition cho màu nền và màu chữ */
+}
+
+/* Thêm hiệu ứng khi button được nhấn (active state) hoặc focus */
+.search-container input[type="submit"]:active,
+.search-container input[type="submit"]:focus {
+    background-color: #ff9900;
+    color: #fff; /* Đổi màu chữ khi được chọn hoặc focus */
+}
+
+
+ui.list_sidebar{
+    
+    padding: 0;
+    margin: 0;
+    border:1px solid #000;
+    width: 100%;
+    line-height: 20px;
+   
+}
+
+ul.list_sidebar li a{
+    text-decoration: none;
+    text-align: left;
+    color: rebeccapurple;
+}
+ul.list_sidebar li{
+    list-style: none;
+    margin: 5px;
+   
+   
+    padding: 3px;
+
+}
+   /* Định dạng tiêu đề sản phẩm mới nhất */
+   h3 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Định dạng danh sách sản phẩm */
+ul.product_list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Định dạng từng sản phẩm */
+ul.product_list li {
+    width: 22%; /* Chia mỗi hàng thành 4 cột */
+    border: 1px solid #ddd;
+    margin: 1%;
+    box-sizing: border-box; /* Để padding và border không làm tăng kích thước của thẻ */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Định dạng hình ảnh sản phẩm */
+ul.product_list li img {
+    width: 100%;
+    height: auto;
+}
+
+/* Định dạng tiêu đề sản phẩm */
+.title_product {
+    font-size: 16px;
+    margin: 10px;
+    color: #333;
+}
+
+/* Định dạng giá sản phẩm */
+.price_product {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #f00; /* Màu đỏ cho giá sản phẩm */
+}
+
+/* Định dạng tên danh mục */
+.category_name {
+    font-size: 12px;
+    text-align: center;
+    color: #d1d1d1;
+}
+
+/* Hover effect cho sản phẩm */
+ul.product_list li:hover {
+    transform: scale(1.05); /* Phóng to sản phẩm khi di chuột vào */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* Hiệu ứng bóng đổ */
+}
+
+/* Xóa hiệu ứng bóng đổ khi không hover */
+ul.product_list li:not(:hover) {
+    box-shadow: none;
+}
+
+/* Định dạng liên kết sản phẩm */
+ul.product_list li a {
+    text-decoration: none;
+    color: inherit; /* Kế thừa màu chữ từ cha */
+    display: block;
+    padding: 8px;
+}
+#main{
+  
+    height: auto;
+    width: 100%;
+   
+}
+
+/* //san pham */
+p.title_product {
+    text-align: center;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+}
+p.price_product {
+    text-align: center;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.maincontent{
+  
+    height: auto;
+    width:100%;
+    margin-top: 5px;
+    margin-left: 5px;
+    padding-right: 40px;
+    float: right;
+    padding-top: 10px;
+}
+.footer{
+    border: 1px solid #333;
+    height: 150;
+    width: 100%;
+   background: #333;
+}
+p.footer_copyright {
+    text-align: center;
+    color: #f2f2f2;
+}
+.clear{
+    clear: both;
+}
+/* gio hang */
+i.fa-solid,
+i.fas {
+    font-weight: 900;
+    font-size: 20px;
+}
+i.fa-solid:hover,
+i.fas:hover {
+    color: #ccc;
+}
+/* Thiết kế cho sidebar */
+.sidebar {
+    width: 100%;
+    
+    color: #212529;
+    padding: 20px;
+  
+    margin-top: 71px;
+   
+    float: left;
+    transition: width 0.3s ease;
+    border-radius:5px; /* Đặt góc bo tròn */
+}
+
+/* Thiết kế cho danh sách tùy chọn */
+.list_sidebar {
+    list-style: none;
+    padding: 0;
+}
+
+.list_sidebar li {
+    margin-bottom: 10px;
+}
+
+.list_sidebar li a {
+    text-decoration: none;
+    
+    display: block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.list_sidebar li a:hover {
+    background-color: #555;
+}
+
+/* Thiết kế cho danh sách tùy chọn */
+.list_sidebar li a {
+    color: #000;
+    border: 1px solid #000; /* Thêm viền đen với độ dày là 1px */
+    background-color: #fff; /* Màu nền là trắng */
+    display: block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Thêm transition cho background-color và transform */
+}
+
+.list_sidebar li a:hover {
+    background-color: #F0FFF0; /* Màu cam khi di chuột qua */
+    color: #fff; /* Màu chữ trắng khi di chuột qua */
+    transform: scale(1.1); /* Hiệu ứng phóng to khi di chuột qua */
+    
+}
+
+/* Thiết kế cho nút màu cam */
+.red-button {
+    display: block;
+    background-color: #ff6600; /* Màu cam */
+    color: #fff; /* Màu chữ trắng */
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.red-button:hover {
+    background-color: #cc5500; /* Màu cam đậm khi di chuột qua */
+}
+/* Tabs */
+.tabs {
+    width: 500px;
+    background-color: rgb(73, 71, 71);
+    border-radius: 5px 5px 5px 5px;
+  }
+  ul#tabs-nav {
+    list-style: none;
+    margin: 0;
+    padding: 5px;
+    overflow: auto;
+  }
+  ul#tabs-nav li {
+    float: left;
+    font-weight: bold;
+    margin-right: 2px;
+    padding: 8px 10px;
+    border-radius: 5px 5px 5px 5px;
+    /*border: 1px solid #d5d5de;
+    border-bottom: none;*/
+    cursor: pointer;
+  }
+  ul#tabs-nav li:hover,
+  ul#tabs-nav li.active {
+    background-color: rgb(8, 144, 146);
+  }
+  #tabs-nav li a {
+    text-decoration: none;
+    color: #FFF;
+  }
+  .tab-content {
+    padding: 10px;
+    border: 5px solid rgb(126, 122, 122);
+    background-color: #FFF;
+  }
+  
+
+     /* jQuery Demo */
+
+.clearfix:after {
+    clear: both;
+    content: "";
+    display: block;
+    height: 0;
+  }
+  
+  /* Responsive Arrow Progress Bar */
+  
+  
+  
+  .arrow-steps .step {
+    font-size: 14px;
+    text-align: center;
+    color: #777;
+    cursor: default;
+    margin: 0 1px 0 0;
+    padding: 10px 0px 10px 0px;
+    width: 15%;
+    float: left;
+    position: relative;
+    background-color: #ddd;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  .arrow-steps .step a {
+    color: #777;
+    text-decoration: none;
+  }
+  
+  .arrow-steps .step:after,
+  .arrow-steps .step:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -17px;
+    width: 0;
+    height: 0;
+    border-top: 19px solid transparent;
+    border-bottom: 17px solid transparent;
+    border-left: 17px solid #ddd;
+    z-index: 2;
+  }
+  
+  .arrow-steps .step:before {
+    right: auto;
+    left: 0;
+    border-left: 17px solid #fff;
+    z-index: 0;
+  }
+  
+  .arrow-steps .step:first-child:before {
+    border: none;
+  }
+  
+  .arrow-steps .step:last-child:after {
+     border: none;
+  }
+  
+  .arrow-steps .step:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+  
+  .arrow-steps .step:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+  
+  .arrow-steps .step span {
+    position: relative;
+  }
+  
+  *.arrow-steps .step.done span:before {
+    opacity: 1;
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -10px;
+    font-size: 11px;
+    line-height: 21px;
+  }
+  
+  .arrow-steps .step.current {
+    color: #fff;
+    background-color: #5599e5;
+  }
+  
+  .arrow-steps .step.current a {
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  .arrow-steps .step.current:after {
+    border-left: 17px solid #5599e5;
+  }
+  
+  .arrow-steps .step.done {
+    color: #173352;
+    background-color: #2f69aa;
+  }
+  
+  .arrow-steps .step.done a {
+    color: #173352;
+    text-decoration: none;
+  }
+  
+  .arrow-steps .step.done:after {
+    border-left: 17px solid #2f69aa;
+  }
